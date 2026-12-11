@@ -27,7 +27,26 @@ typedef struct ParcelNode
 typedef struct HashTable
 {
 	ParcelNode* table[SIZE];
-} HashTable;    
+} HashTable;
+
+/*
+ * FUNCTION    : djb2
+ * DESCRIPTION : Calculates a hash value using the country name.
+ * PARAMETERS  : char* country : Name of the destination country
+ * RETURNS     : unsigned long : Calculated hash value
+ */
+unsigned long djb2(char* country)
+{
+    unsigned long hash = 5381;
+    int character;
+
+    while ((character = *country++) != '\0')
+    {
+        hash = ((hash << 5) + hash) + character;
+    }
+
+    return hash;
+}
 
 /*
  * FUNCTION    : initializeHashTable
@@ -104,13 +123,11 @@ ParcelNode* insertIntoBST(ParcelNode* root, char* destination, int weight, float
 
     if (weight < root->weight)
     {
-        root->leftChild = insertIntoBST(root->leftChild,
-            destination, weight, valuation);
+        root->leftChild = insertIntoBST(root->leftChild, destination, weight, valuation);
     }
     else if (weight > root->weight)
     {
-        root->rightChild = insertIntoBST(root->rightChild,
-            destination, weight, valuation);
+        root->rightChild = insertIntoBST(root->rightChild, destination, weight, valuation);
     }
     return root;
 }
