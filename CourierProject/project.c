@@ -11,6 +11,7 @@
 
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 #define SIZE 127
 
@@ -51,6 +52,67 @@ HashTable* initializeHashTable(void)
     }
 
     return hashTable;
+}
+
+/*
+ * FUNCTION    : createParcelNode
+ * DESCRIPTION : Creates a new parcel node and allocates memory.
+ * PARAMETERS  : char* destination : Country name
+ *               int weight : Parcel weight in grams
+ *               float valuation : Parcel value
+ * RETURNS     : ParcelNode* : New node or NULL if allocation fails
+ */
+ParcelNode* createParcelNode(char* destination, int weight, float valuation)
+{
+    ParcelNode* newNode = (ParcelNode*)malloc(sizeof(ParcelNode));
+
+    if (newNode == NULL)
+    {
+        return NULL;
+    }
+    newNode->destination = (char*)malloc(strlen(destination) + 1);
+
+    if (newNode->destination == NULL)
+    {
+        free(newNode);
+        return NULL;
+    }
+
+    strcpy_s(newNode->destination, strlen(destination) + 1, destination);
+    newNode->weight = weight;
+    newNode->valuation = valuation;
+    newNode->leftChild = NULL;
+    newNode->rightChild = NULL;
+    return newNode;
+}
+
+/*
+ * FUNCTION    : insertIntoBST
+ * DESCRIPTION : Inserts a parcel into the BST based on weight.
+ * PARAMETERS  : ParcelNode* root : Root of the BST
+ *               char* destination : Country name
+ *               int weight : Parcel weight in grams
+ *               float valuation : Parcel value
+ * RETURNS     : ParcelNode* : Root of the BST
+ */
+ParcelNode* insertIntoBST(ParcelNode* root, char* destination, int weight, float valuation)
+{
+    if (root == NULL)
+    {
+        return createParcelNode(destination, weight, valuation);
+    }
+
+    if (weight < root->weight)
+    {
+        root->leftChild = insertIntoBST(root->leftChild,
+            destination, weight, valuation);
+    }
+    else if (weight > root->weight)
+    {
+        root->rightChild = insertIntoBST(root->rightChild,
+            destination, weight, valuation);
+    }
+    return root;
 }
 
 int main(void)

@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="CourierProject.vcxproj" />
+  <Project Path="CourierProject.vcxproj" Id="d13e5ffd-960c-4d78-b99a-38e19d0f239e" />
 </Solution>
