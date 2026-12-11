@@ -169,6 +169,80 @@ void freeBST(ParcelNode* root)
     free(root);
 }
 
+/*
+ * FUNCTION    : loadParcelsFromFile
+ * DESCRIPTION : Reads parcel information from couriers.txt
+ *               and inserts the parcels into the hash table.
+ * PARAMETERS  : HashTable* hashTable : The hash table
+ * RETURNS     : int : 1 if successful, 0 if an error occurs
+ */
+int loadParcelsFromFile(HashTable* hashTable)
+{
+    FILE* file = NULL;
+	char line[128];
+	char destination[21];
+	int weight = 0;
+	float valuation = 0.0f;
+	int lineNumber = 0;
+	int recordCount = 0;
+
+    if (fopen_s(&file, "couriers.txt", "r") != 0 || file == NULL)
+    {
+        printf("Error: Cannot open couriers.txt.\n");
+        return 0;
+    }
+
+    while (fgets(line, sizeof(line), file) != NULL)
+    {
+        lineNumber++;
+
+        if (sscanf_s(line, " %20[^,], %d, %f",
+            destination, (unsigned int)sizeof(destination),
+            &weight, &valuation) != 3)
+        {
+            printf("Error: Invalid record at line %d.\n", lineNumber);
+            fclose(file);
+            return 0;
+        }
+
+        int length = (int)strlen(destination);
+
+        while (length > 0 && destination[length - 1] == ' ')
+        {
+            destination[length - 1] = '\0';
+            length--;
+        }
+
+        if (length == 0 || weight < 100 || weight > 50000 || valuation < 10.0f || valuation > 2000.0f)
+        {
+            printf("Error: Invalid parcel data at line %d.\n", lineNumber);
+            fclose(file);
+            return 0;
+        }
+
+        insertIntoHashTable(hashTable, destination, weight, valuation);
+        recordCount++;
+    }
+
+    if (ferror(file))
+    {
+        printf("Error: Failed to read couriers.txt.\n");
+        fclose(file);
+        return 0;
+    }
+
+    fclose(file);
+
+    if (recordCount == 0)
+    {
+        printf("Error: couriers.txt is empty.\n");
+        return 0;
+    }
+
+    return 1;
+}
+
+
 int main(void)
 {
     HashTable* hashTable = initializeHashTable();
@@ -178,11 +252,13 @@ int main(void)
         return 1;
     }
 
+    int fileLoaded = loadParcelsFromFile(hashTable);
+
     for (int i = 0; i < SIZE; i++)
     {
         freeBST(hashTable->table[i]);
     }
     free(hashTable);
 
-    return 0;
+    return fileLoaded ? 0 : 1;
 }

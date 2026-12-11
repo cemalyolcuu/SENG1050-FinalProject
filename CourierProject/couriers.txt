@@ -1,0 +1,5 @@
+Canada,500,250.50
+Canada,300,150.00
+Canada,900,450.00
+Japan,700,120.00
+San Marino,800,350.00
