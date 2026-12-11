@@ -5,13 +5,13 @@
 - [X] Use one source file named project.c.
 - [X] Read parcel data from the file and load it into application memory.
 - [X] Each record contains destination country, weight in grams, and valuation.
-- [ ] Use only country names supplied in countries.txt.
-- [ ] Include at least 50 different countries.
-- [ ] Use between 2,000 and 5,000 parcel records.
-- [ ] Keep each country name at or below 20 characters.
-- [ ] Keep parcel weights in the stated 100 to 50,000 gram range.
-- [ ] Keep parcel valuations in the stated $10 to $2,000 range.
-- [ ] Do not repeat the same weight for the same country (the same weight across different countries is allowed).
+- [X] Use only country names supplied in countries.txt.
+- [X] Include at least 50 different countries.
+- [X] Use between 2,000 and 5,000 parcel records.
+- [X] Keep each country name at or below 20 characters.
+- [X] Keep parcel weights in the stated 100 to 50,000 gram range.
+- [X] Keep parcel valuations in the stated $10 to $2,000 range.
+- [X] Do not repeat the same weight for the same country (the same weight across different countries is allowed).
 - [X] Allocate appropriately sized dynamic memory for each stored destination name.
 
 ## B. Hash table and BST
@@ -30,7 +30,7 @@
 ## C. User menu 
 
 - [ ] Show the specified six-option menu after all file records have loaded.
-- [ ] Option 1: Enter a country and display every parcel's details.
+- [X] Option 1: Enter a country and display every parcel's details.
 - [ ] Option 2: Enter a country and weight; display parcels weighing more and less than the entered weight.
 - [ ] Option 3: Enter a country; display total parcel weight and total valuation.
 - [ ] Option 4: Enter a country; display details of the cheapest and most expensive parcels.

@@ -242,6 +242,26 @@ int loadParcelsFromFile(HashTable* hashTable)
     return 1;
 }
 
+/*
+ * FUNCTION    : displayAllParcels
+ * DESCRIPTION : Displays all parcels in the BST in weight order.
+ * PARAMETERS  : ParcelNode* root : Root of the BST
+ * RETURNS     : void : Nothing
+ */
+void displayAllParcels(ParcelNode* root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+
+    displayAllParcels(root->leftChild);
+
+    printf("Destination: %s, Weight: %d g, Valuation: $%.2f\n", root->destination, root->weight, root->valuation);
+
+    displayAllParcels(root->rightChild);
+}
+
 
 int main(void)
 {
@@ -253,6 +273,61 @@ int main(void)
     }
 
     int fileLoaded = loadParcelsFromFile(hashTable);
+
+    if (fileLoaded)
+    {
+        char choice[16];
+        char country[64];
+        int index;
+        ParcelNode* root;
+
+        while (1)
+        {
+            printf("\n1. Display all parcels for a country\n");
+            printf("6. Exit\n");
+            printf("Enter choice: ");
+
+            if (fgets(choice, sizeof(choice), stdin) == NULL)
+            {
+                break;
+            }
+
+            choice[strcspn(choice, "\r\n")] = '\0';
+
+            if (strcmp(choice, "1") == 0)
+            {
+                printf("Enter country name: ");
+
+                if (fgets(country, sizeof(country), stdin) == NULL)
+                {
+                    break;
+                }
+
+                country[strcspn(country, "\r\n")] = '\0';
+
+                index = (int)(djb2(country) % SIZE);
+                root = hashTable->table[index];
+
+                if (root == NULL ||
+                    strcmp(root->destination, country) != 0)
+                {
+                    printf("No parcels found for %s.\n", country);
+                }
+                else
+                {
+                    displayAllParcels(root);
+                }
+            }
+            else if (strcmp(choice, "6") == 0)
+            {
+                break;
+            }
+            else
+            {
+                printf("Invalid choice.\n");
+            }
+        }
+    }
 
     for (int i = 0; i < SIZE; i++)
     {
