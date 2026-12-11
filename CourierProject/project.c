@@ -148,6 +148,27 @@ void insertIntoHashTable(HashTable* hashTable, char* destination, int weight, fl
     hashTable->table[index] = insertIntoBST(hashTable->table[index], destination, weight, valuation);
 }
 
+/*
+ * FUNCTION    : freeBST
+ * DESCRIPTION : Frees all nodes and destination strings
+ *               in a binary search tree.
+ * PARAMETERS  : ParcelNode* root : Root of the BST
+ * RETURNS     : void : Nothing
+ */
+void freeBST(ParcelNode* root)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+
+    freeBST(root->leftChild);
+    freeBST(root->rightChild);
+
+    free(root->destination);
+    free(root);
+}
+
 int main(void)
 {
     HashTable* hashTable = initializeHashTable();
@@ -157,6 +178,10 @@ int main(void)
         return 1;
     }
 
+    for (int i = 0; i < SIZE; i++)
+    {
+        freeBST(hashTable->table[i]);
+    }
     free(hashTable);
 
     return 0;
