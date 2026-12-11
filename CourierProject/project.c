@@ -132,6 +132,22 @@ ParcelNode* insertIntoBST(ParcelNode* root, char* destination, int weight, float
     return root;
 }
 
+/*
+ * FUNCTION    : insertIntoHashTable
+ * DESCRIPTION : Finds the bucket using djb2 and inserts
+ *               the parcel into that bucket's BST.
+ * PARAMETERS  : HashTable* hashTable : The hash table
+ *               char* destination : Country name
+ *               int weight : Parcel weight in grams
+ *               float valuation : Parcel value
+ * RETURNS     : void : Nothing
+ */
+void insertIntoHashTable(HashTable* hashTable, char* destination, int weight, float valuation)
+{
+    int index = (int)(djb2(destination) % SIZE);
+    hashTable->table[index] = insertIntoBST(hashTable->table[index], destination, weight, valuation);
+}
+
 int main(void)
 {
     HashTable* hashTable = initializeHashTable();
