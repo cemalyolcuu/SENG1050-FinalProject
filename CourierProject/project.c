@@ -262,6 +262,36 @@ void displayAllParcels(ParcelNode* root)
     displayAllParcels(root->rightChild);
 }
 
+/*
+ * FUNCTION    : displayParcelsByWeight
+ * DESCRIPTION : Displays parcels lighter or heavier than
+ *               the entered weight using BST traversal.
+ * PARAMETERS  : ParcelNode* root : Root of the BST
+ *               int weight : Weight entered by the user
+ *               int showLighter : 1 for lighter, 0 for heavier
+ * RETURNS     : int : Number of parcels displayed
+ */
+int displayParcelsByWeight(ParcelNode* root, int weight, int showLighter)
+{
+    int count = 0;
+
+    if (root == NULL)
+    {
+        return 0;
+    }
+
+    count += displayParcelsByWeight(root->leftChild, weight, showLighter);
+
+    if ((showLighter == 1 && root->weight < weight) || (showLighter == 0 && root->weight > weight))
+    {
+        printf("Destination: %s, Weight: %d g, Valuation: $%.2f\n", root->destination, root->weight, root->valuation);
+
+        count++;
+    }
+    count += displayParcelsByWeight(root->rightChild, weight, showLighter);
+
+    return count;
+}
 
 int main(void)
 {
@@ -284,6 +314,7 @@ int main(void)
         while (1)
         {
             printf("\n1. Display all parcels for a country\n");
+            printf("2. Display parcels by weight\n");
             printf("6. Exit\n");
             printf("Enter choice: ");
 
@@ -316,6 +347,69 @@ int main(void)
                 else
                 {
                     displayAllParcels(root);
+                }
+            }
+            else if (strcmp(choice, "2") == 0)
+            {
+                char weightInput[32];
+                char extra;
+                int enteredWeight;
+                int lighterCount;
+                int heavierCount;
+
+                printf("Enter country name: ");
+
+                if (fgets(country, sizeof(country), stdin) == NULL)
+                {
+                    break;
+                }
+
+                country[strcspn(country, "\r\n")] = '\0';
+
+                index = (int)(djb2(country) % SIZE);
+                root = hashTable->table[index];
+
+                if (root == NULL ||
+                    strcmp(root->destination, country) != 0)
+                {
+                    printf("No parcels found for %s.\n", country);
+                }
+                else
+                {
+                    printf("Enter weight in grams: ");
+
+                    if (fgets(weightInput, sizeof(weightInput), stdin) == NULL)
+                    {
+                        break;
+                    }
+
+                    if (sscanf_s(weightInput, "%d %c",
+                        &enteredWeight, &extra, (unsigned int)sizeof(extra)) != 1)
+                    {
+                        printf("Invalid weight.\n");
+                    }
+                    else
+                    {
+                        printf("\nParcels lighter than %d g:\n", enteredWeight);
+
+                        lighterCount = displayParcelsByWeight(
+                            root, enteredWeight, 1);
+
+                        if (lighterCount == 0)
+                        {
+                            printf("No lighter parcels found.\n");
+                        }
+
+                        printf("\nParcels heavier than %d g:\n", enteredWeight);
+
+                        heavierCount = displayParcelsByWeight(
+                            root, enteredWeight, 0);
+
+                        if (heavierCount == 0)
+                        {
+                            printf("No heavier parcels found.\n");
+                        }
+                    }
                 }
             }
             else if (strcmp(choice, "6") == 0)
