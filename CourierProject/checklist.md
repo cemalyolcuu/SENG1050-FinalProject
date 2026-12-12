@@ -32,7 +32,7 @@
 - [ ] Show the specified six-option menu after all file records have loaded.
 - [X] Option 1: Enter a country and display every parcel's details.
 - [X] Option 2: Enter a country and weight; display parcels weighing more and less than the entered weight.
-- [ ] Option 3: Enter a country; display total parcel weight and total valuation.
+- [X] Option 3: Enter a country; display total parcel weight and total valuation.
 - [ ] Option 4: Enter a country; display details of the cheapest and most expensive parcels.
 - [ ] Option 5: Enter a country; display details of the lightest and heaviest parcels.
 - [ ] Option 6: Exit the program.

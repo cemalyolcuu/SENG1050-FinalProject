@@ -164,7 +164,6 @@ void freeBST(ParcelNode* root)
 
     freeBST(root->leftChild);
     freeBST(root->rightChild);
-
     free(root->destination);
     free(root);
 }
@@ -197,8 +196,7 @@ int loadParcelsFromFile(HashTable* hashTable)
         lineNumber++;
 
         if (sscanf_s(line, " %20[^,], %d, %f",
-            destination, (unsigned int)sizeof(destination),
-            &weight, &valuation) != 3)
+            destination, (unsigned int)sizeof(destination), &weight, &valuation) != 3)
         {
             printf("Error: Invalid record at line %d.\n", lineNumber);
             fclose(file);
@@ -293,6 +291,30 @@ int displayParcelsByWeight(ParcelNode* root, int weight, int showLighter)
     return count;
 }
 
+/*
+ * FUNCTION    : calculateParcelTotals
+ * DESCRIPTION : Calculates total weight and valuation
+ *               of all parcels in a BST.
+ * PARAMETERS  : ParcelNode* root : Root of the BST
+ *               int* totalWeight : Total parcel weight
+ *               double* totalValuation : Total parcel value
+ * RETURNS     : void : Nothing
+ */
+void calculateParcelTotals(ParcelNode* root, int* totalWeight, double* totalValuation)
+{
+	if (root == NULL)
+	{
+		return;
+	}
+
+    calculateParcelTotals(root->leftChild, totalWeight, totalValuation);
+    *totalWeight += root->weight;
+    *totalValuation += root->valuation;
+    calculateParcelTotals(root->rightChild, totalWeight, totalValuation);
+}
+
+
+
 int main(void)
 {
     HashTable* hashTable = initializeHashTable();
@@ -315,6 +337,7 @@ int main(void)
         {
             printf("\n1. Display all parcels for a country\n");
             printf("2. Display parcels by weight\n");
+            printf("3. Display total weight and valuation\n");
             printf("6. Exit\n");
             printf("Enter choice: ");
 
@@ -383,8 +406,7 @@ int main(void)
                         break;
                     }
 
-                    if (sscanf_s(weightInput, "%d %c",
-                        &enteredWeight, &extra, (unsigned int)sizeof(extra)) != 1)
+                    if (sscanf_s(weightInput, "%d %c", &enteredWeight, &extra, (unsigned int)sizeof(extra)) != 1)
                     {
                         printf("Invalid weight.\n");
                     }
@@ -392,8 +414,7 @@ int main(void)
                     {
                         printf("\nParcels lighter than %d g:\n", enteredWeight);
 
-                        lighterCount = displayParcelsByWeight(
-                            root, enteredWeight, 1);
+                        lighterCount = displayParcelsByWeight( root, enteredWeight, 1);
 
                         if (lighterCount == 0)
                         {
@@ -402,14 +423,43 @@ int main(void)
 
                         printf("\nParcels heavier than %d g:\n", enteredWeight);
 
-                        heavierCount = displayParcelsByWeight(
-                            root, enteredWeight, 0);
+                        heavierCount = displayParcelsByWeight( root, enteredWeight, 0);
 
                         if (heavierCount == 0)
                         {
                             printf("No heavier parcels found.\n");
                         }
                     }
+                }
+            }
+            else if (strcmp(choice, "3") == 0)
+            {
+                int totalWeight = 0;
+                double totalValuation = 0.0;
+
+                printf("Enter country name: ");
+
+                if (fgets(country, sizeof(country), stdin) == NULL)
+                {
+                    break;
+                }
+
+                country[strcspn(country, "\r\n")] = '\0';
+
+                index = (int)(djb2(country) % SIZE);
+                root = hashTable->table[index];
+
+                if (root == NULL || strcmp(root->destination, country) != 0)
+                {
+                    printf("No parcels found for %s.\n", country);
+                }
+                else
+                {
+                    calculateParcelTotals(root, &totalWeight, &totalValuation);
+
+                    printf("Total parcel weight for %s: %d g\n", country, totalWeight);
+
+                    printf("Total valuation for %s: $%.2f\n", country, totalValuation);
                 }
             }
             else if (strcmp(choice, "6") == 0)
