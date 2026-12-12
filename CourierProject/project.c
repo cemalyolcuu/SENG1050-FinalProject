@@ -314,6 +314,39 @@ void calculateParcelTotals(ParcelNode* root, int* totalWeight, double* totalValu
 }
 
 
+/*
+ * FUNCTION    : findPriceExtremes
+ * DESCRIPTION : Finds the cheapest and most expensive
+ *               parcels by checking all BST nodes.
+ * PARAMETERS  : ParcelNode* root : Root of the BST
+ *               ParcelNode** cheapest : Cheapest parcel
+ *               ParcelNode** mostExpensive : Most expensive parcel
+ * RETURNS     : void : Nothing
+ */
+void findPriceExtremes(ParcelNode* root, ParcelNode** cheapest,
+    ParcelNode** mostExpensive)
+{
+    if (root == NULL)
+    {
+        return;
+    }
+
+    if (*cheapest == NULL ||
+        root->valuation < (*cheapest)->valuation)
+    {
+        *cheapest = root;
+    }
+
+    if (*mostExpensive == NULL ||
+        root->valuation > (*mostExpensive)->valuation)
+    {
+        *mostExpensive = root;
+    }
+
+    findPriceExtremes(root->leftChild, cheapest, mostExpensive);
+    findPriceExtremes(root->rightChild, cheapest, mostExpensive);
+}
+
 
 int main(void)
 {
@@ -338,6 +371,7 @@ int main(void)
             printf("\n1. Display all parcels for a country\n");
             printf("2. Display parcels by weight\n");
             printf("3. Display total weight and valuation\n");
+            printf("4. Display cheapest and most expensive parcels\n");
             printf("6. Exit\n");
             printf("Enter choice: ");
 
@@ -462,6 +496,38 @@ int main(void)
                     printf("Total valuation for %s: $%.2f\n", country, totalValuation);
                 }
             }
+            else if (strcmp(choice, "4") == 0)
+            {
+                ParcelNode* cheapest = NULL;
+                ParcelNode* mostExpensive = NULL;
+
+                printf("Enter country name: ");
+
+                if (fgets(country, sizeof(country), stdin) == NULL)
+                {
+                    break;
+                }
+
+                country[strcspn(country, "\r\n")] = '\0';
+
+                index = (int)(djb2(country) % SIZE);
+                root = hashTable->table[index];
+
+                if (root == NULL || strcmp(root->destination, country) != 0)
+                {
+                    printf("No parcels found for %s.\n", country);
+                }
+                else
+                {
+                    findPriceExtremes(root, &cheapest, &mostExpensive);
+
+                    printf("\nCheapest parcel for %s:\n", country);
+                    printf("Destination: %s, Weight: %d g, Valuation: $%.2f\n", cheapest->destination, cheapest->weight, cheapest->valuation);
+
+                    printf("\nMost expensive parcel for %s:\n", country);
+                    printf("Destination: %s, Weight: %d g, Valuation: $%.2f\n", mostExpensive->destination, mostExpensive->weight, mostExpensive->valuation);
+                }
+                }
             else if (strcmp(choice, "6") == 0)
             {
                 break;
