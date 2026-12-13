@@ -34,8 +34,8 @@
 - [X] Option 2: Enter a country and weight; display parcels weighing more and less than the entered weight.
 - [X] Option 3: Enter a country; display total parcel weight and total valuation.
 - [X] Option 4: Enter a country; display details of the cheapest and most expensive parcels.
-- [ ] Option 5: Enter a country; display details of the lightest and heaviest parcels.
-- [ ] Option 6: Exit the program.
+- [X] Option 5: Enter a country; display details of the lightest and heaviest parcels.
+- [X] Option 6: Exit the program.
 
 ## D. Program constraints and error handling
 

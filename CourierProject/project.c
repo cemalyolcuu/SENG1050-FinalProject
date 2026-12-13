@@ -347,6 +347,41 @@ void findPriceExtremes(ParcelNode* root, ParcelNode** cheapest,
     findPriceExtremes(root->rightChild, cheapest, mostExpensive);
 }
 
+/*
+ * FUNCTION    : findWeightExtremes
+ * DESCRIPTION : Finds the lightest and heaviest parcels
+ *               by following the left and right child nodes.
+ * PARAMETERS  : ParcelNode* root : Root of the BST
+ *               ParcelNode** lightest : Lightest parcel
+ *               ParcelNode** heaviest : Heaviest parcel
+ * RETURNS     : void : Nothing
+ */
+void findWeightExtremes(ParcelNode* root, ParcelNode** lightest, ParcelNode** heaviest)
+{
+    ParcelNode* current = root;
+
+    if (root == NULL)
+    {
+        *lightest = NULL;
+        *heaviest = NULL;
+        return;
+    }
+
+    while (current->leftChild != NULL)
+    {
+        current = current->leftChild;
+    }
+
+    *lightest = current;
+    current = root;
+
+    while (current->rightChild != NULL)
+    {
+        current = current->rightChild;
+    }
+
+    *heaviest = current;
+}
 
 int main(void)
 {
@@ -372,6 +407,7 @@ int main(void)
             printf("2. Display parcels by weight\n");
             printf("3. Display total weight and valuation\n");
             printf("4. Display cheapest and most expensive parcels\n");
+            printf("5. Display lightest and heaviest parcels\n");
             printf("6. Exit\n");
             printf("Enter choice: ");
 
@@ -527,7 +563,38 @@ int main(void)
                     printf("\nMost expensive parcel for %s:\n", country);
                     printf("Destination: %s, Weight: %d g, Valuation: $%.2f\n", mostExpensive->destination, mostExpensive->weight, mostExpensive->valuation);
                 }
+            }
+            else if (strcmp(choice, "5") == 0)
+            {
+                ParcelNode* lightest = NULL;
+                ParcelNode* heaviest = NULL;
+
+                printf("Enter country name: ");
+
+                if (fgets(country, sizeof(country), stdin) == NULL)
+                {
+                    break;
                 }
+                country[strcspn(country, "\r\n")] = '\0';
+
+                index = (int)(djb2(country) % SIZE);
+                root = hashTable->table[index];
+
+                if (root == NULL || strcmp(root->destination, country) != 0)
+                {
+                    printf("No parcels found for %s.\n", country);
+                }
+                else
+                {
+                    findWeightExtremes(root, &lightest, &heaviest);
+
+                    printf("\nLightest parcel for %s:\n", country);
+                    printf("Destination: %s, Weight: %d g, Valuation: $%.2f\n", lightest->destination, lightest->weight, lightest->valuation);
+
+                    printf("\nHeaviest parcel for %s:\n", country);
+                    printf("Destination: %s, Weight: %d g, Valuation: $%.2f\n", heaviest->destination, heaviest->weight, heaviest->valuation);
+                }
+            }
             else if (strcmp(choice, "6") == 0)
             {
                 break;
