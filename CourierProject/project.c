@@ -26,7 +26,7 @@ typedef struct ParcelNode
 
 typedef struct HashTable
 {
-	ParcelNode* table[SIZE];
+    ParcelNode* table[SIZE];
 } HashTable;
 
 /*
@@ -112,23 +112,32 @@ ParcelNode* createParcelNode(char* destination, int weight, float valuation)
  *               char* destination : Country name
  *               int weight : Parcel weight in grams
  *               float valuation : Parcel value
+ *               int* insertSuccess : Insertion result
  * RETURNS     : ParcelNode* : Root of the BST
  */
-ParcelNode* insertIntoBST(ParcelNode* root, char* destination, int weight, float valuation)
+ParcelNode* insertIntoBST(ParcelNode* root, char* destination, int weight, float valuation, int* insertSuccess)
 {
     if (root == NULL)
     {
-        return createParcelNode(destination, weight, valuation);
+        ParcelNode* newNode = createParcelNode(destination, weight, valuation);
+
+        if (newNode == NULL)
+        {
+            *insertSuccess = 0;
+        }
+
+        return newNode;
     }
 
     if (weight < root->weight)
     {
-        root->leftChild = insertIntoBST(root->leftChild, destination, weight, valuation);
+        root->leftChild = insertIntoBST(root->leftChild, destination, weight, valuation, insertSuccess);
     }
     else if (weight > root->weight)
     {
-        root->rightChild = insertIntoBST(root->rightChild, destination, weight, valuation);
+        root->rightChild = insertIntoBST(root->rightChild, destination, weight, valuation, insertSuccess);
     }
+
     return root;
 }
 
@@ -140,12 +149,16 @@ ParcelNode* insertIntoBST(ParcelNode* root, char* destination, int weight, float
  *               char* destination : Country name
  *               int weight : Parcel weight in grams
  *               float valuation : Parcel value
- * RETURNS     : void : Nothing
+ * RETURNS     : int : 1 if successful, 0 if allocation fails
  */
-void insertIntoHashTable(HashTable* hashTable, char* destination, int weight, float valuation)
+int insertIntoHashTable(HashTable* hashTable, char* destination, int weight, float valuation)
 {
     int index = (int)(djb2(destination) % SIZE);
-    hashTable->table[index] = insertIntoBST(hashTable->table[index], destination, weight, valuation);
+    int insertSuccess = 1;
+
+    hashTable->table[index] = insertIntoBST(hashTable->table[index], destination, weight, valuation, &insertSuccess);
+
+    return insertSuccess;
 }
 
 /*
@@ -178,12 +191,12 @@ void freeBST(ParcelNode* root)
 int loadParcelsFromFile(HashTable* hashTable)
 {
     FILE* file = NULL;
-	char line[128];
-	char destination[21];
-	int weight = 0;
-	float valuation = 0.0f;
-	int lineNumber = 0;
-	int recordCount = 0;
+    char line[128];
+    char destination[21];
+    int weight = 0;
+    float valuation = 0.0f;
+    int lineNumber = 0;
+    int recordCount = 0;
 
     if (fopen_s(&file, "couriers.txt", "r") != 0 || file == NULL)
     {
@@ -218,7 +231,13 @@ int loadParcelsFromFile(HashTable* hashTable)
             return 0;
         }
 
-        insertIntoHashTable(hashTable, destination, weight, valuation);
+        if (insertIntoHashTable(hashTable, destination, weight, valuation) == 0)
+        {
+            printf("Error: Memory allocation failed at line %d.\n", lineNumber);
+            fclose(file);
+            return 0;
+        }
+
         recordCount++;
     }
 
@@ -302,10 +321,10 @@ int displayParcelsByWeight(ParcelNode* root, int weight, int showLighter)
  */
 void calculateParcelTotals(ParcelNode* root, int* totalWeight, double* totalValuation)
 {
-	if (root == NULL)
-	{
-		return;
-	}
+    if (root == NULL)
+    {
+        return;
+    }
 
     calculateParcelTotals(root->leftChild, totalWeight, totalValuation);
     *totalWeight += root->weight;
@@ -484,7 +503,7 @@ int main(void)
                     {
                         printf("\nParcels lighter than %d g:\n", enteredWeight);
 
-                        lighterCount = displayParcelsByWeight( root, enteredWeight, 1);
+                        lighterCount = displayParcelsByWeight(root, enteredWeight, 1);
 
                         if (lighterCount == 0)
                         {
@@ -493,7 +512,7 @@ int main(void)
 
                         printf("\nParcels heavier than %d g:\n", enteredWeight);
 
-                        heavierCount = displayParcelsByWeight( root, enteredWeight, 0);
+                        heavierCount = displayParcelsByWeight(root, enteredWeight, 0);
 
                         if (heavierCount == 0)
                         {
