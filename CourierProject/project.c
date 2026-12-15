@@ -260,6 +260,17 @@ int loadParcelsFromFile(HashTable* hashTable)
 }
 
 /*
+ * FUNCTION    : printParcel
+ * DESCRIPTION : Displays the details of one parcel.
+ * PARAMETERS  : ParcelNode* parcel : Parcel to display
+ * RETURNS     : void : Nothing
+ */
+void printParcel(ParcelNode* parcel)
+{
+    printf("Destination: %s, Weight: %d g, Valuation: $%.2f\n", parcel->destination, parcel->weight, parcel->valuation);
+}
+
+/*
  * FUNCTION    : displayAllParcels
  * DESCRIPTION : Displays all parcels in the BST in weight order.
  * PARAMETERS  : ParcelNode* root : Root of the BST
@@ -274,7 +285,7 @@ void displayAllParcels(ParcelNode* root)
 
     displayAllParcels(root->leftChild);
 
-    printf("Destination: %s, Weight: %d g, Valuation: $%.2f\n", root->destination, root->weight, root->valuation);
+    printParcel(root);
 
     displayAllParcels(root->rightChild);
 }
@@ -301,7 +312,7 @@ int displayParcelsByWeight(ParcelNode* root, int weight, int showLighter)
 
     if ((showLighter == 1 && root->weight < weight) || (showLighter == 0 && root->weight > weight))
     {
-        printf("Destination: %s, Weight: %d g, Valuation: $%.2f\n", root->destination, root->weight, root->valuation);
+        printParcel(root);
 
         count++;
     }
@@ -402,6 +413,13 @@ void findWeightExtremes(ParcelNode* root, ParcelNode** lightest, ParcelNode** he
     *heaviest = current;
 }
 
+/*
+ * FUNCTION    : main
+ * DESCRIPTION : Creates the hash table, loads parcels from couriers.txt,
+ *               shows the menu until the user exits, and frees all memory.
+ * PARAMETERS  : void : None
+ * RETURNS     : int : 0 if successful, 1 if an error occurred
+ */
 int main(void)
 {
     HashTable* hashTable = initializeHashTable();
@@ -547,10 +565,10 @@ int main(void)
                     findPriceExtremes(root, &cheapest, &mostExpensive);
 
                     printf("\nCheapest parcel for %s:\n", country);
-                    printf("Destination: %s, Weight: %d g, Valuation: $%.2f\n", cheapest->destination, cheapest->weight, cheapest->valuation);
+                    printParcel(cheapest);
 
                     printf("\nMost expensive parcel for %s:\n", country);
-                    printf("Destination: %s, Weight: %d g, Valuation: $%.2f\n", mostExpensive->destination, mostExpensive->weight, mostExpensive->valuation);
+                    printParcel(mostExpensive);
                 }
             }
             else if (strcmp(choice, "5") == 0)
@@ -567,10 +585,10 @@ int main(void)
                     findWeightExtremes(root, &lightest, &heaviest);
 
                     printf("\nLightest parcel for %s:\n", country);
-                    printf("Destination: %s, Weight: %d g, Valuation: $%.2f\n", lightest->destination, lightest->weight, lightest->valuation);
+                    printParcel(lightest);
 
                     printf("\nHeaviest parcel for %s:\n", country);
-                    printf("Destination: %s, Weight: %d g, Valuation: $%.2f\n", heaviest->destination, heaviest->weight, heaviest->valuation);
+                    printParcel(heaviest);
                 }
             }
             else if (strcmp(choice, "6") == 0)
