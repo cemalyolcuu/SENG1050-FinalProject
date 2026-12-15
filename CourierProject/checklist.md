@@ -24,12 +24,12 @@
 - [X] Place each parcel in the BST at its country's hash table bucket.
 - [X] Represent one parcel with each BST node.
 - [X] Organize BST nodes using parcel weight, not valuation.
-- [ ] Use BST searching and traversal as needed for the menu operations.
-- [ ] Avoid unnecessary repeated code, as explicitly required.
+- [X] Use BST searching and traversal as needed for the menu operations.
+- [X] Avoid unnecessary repeated code, as explicitly required.
 
 ## C. User menu 
 
-- [ ] Show the specified six-option menu after all file records have loaded.
+- [X] Show the specified six-option menu after all file records have loaded.
 - [X] Option 1: Enter a country and display every parcel's details.
 - [X] Option 2: Enter a country and weight; display parcels weighing more and less than the entered weight.
 - [X] Option 3: Enter a country; display total parcel weight and total valuation.
@@ -41,11 +41,11 @@
 
 - [ ] Request no extra user input beyond what the assignment requires.
 - [ ] Display no extra output beyond required results and appropriate error messages.
-- [ ] Never clear the screen while the program runs.
+- [X] Never clear the screen while the program runs.
 - [ ] Check relevant errors, show an appropriate message, and take appropriate action.
-- [ ] Handle failure to open/read the data file safely.
-- [ ] Check dynamic memory allocation and handle failures safely.
-- [ ] Free all dynamically allocated destination names and BST nodes before exiting.
+- [X] Handle failure to open/read the data file safely.
+- [X] Check dynamic memory allocation and handle failures safely.
+- [X] Free all dynamically allocated destination names and BST nodes before exiting.
 - [X] Use no global variables and no goto statements.
 - [X] Use C strings and C memory management, not C++ strings.
 
@@ -53,12 +53,12 @@
 
 ## F. Testing and group collaboration | Assignment pp. 3-4
 
-- [ ] Test successful menu operations 1 through 5 with known data.
-- [ ] Test valid country searches and country names not present in the loaded data.
-- [ ] Test menu 2 with lower, equal, and higher boundary weights as relevant.
-- [ ] Verify total weights, total valuations, minimums, and maximums manually against sample records.
+- [X] Test successful menu operations 1 through 5 with known data.
+- [X] Test valid country searches and country names not present in the loaded data.
+- [X] Test menu 2 with lower, equal, and higher boundary weights as relevant.
+- [X] Verify total weights, total valuations, minimums, and maximums manually against sample records.
 - [ ] Test empty buckets, single-node trees, and trees with multiple nodes where possible.
-- [ ] Test invalid menu choices and relevant error paths.
+- [X] Test invalid menu choices and relevant error paths.
 - [ ] Verify the program works on Cemal's and Ridwan's computers.
 - [ ] Both group members can explain hashing, BST insertion, traversal, all menu options, and cleanup.
 - [X] Give both members repository access and confirm they can pull and push.
