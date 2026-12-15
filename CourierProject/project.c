@@ -417,8 +417,8 @@ int main(void)
     {
         char choice[16];
         char country[64];
-        int index;
-        ParcelNode* root;
+        int index = 0;
+        ParcelNode* root = NULL;
 
         while (1)
         {
@@ -437,7 +437,11 @@ int main(void)
 
             choice[strcspn(choice, "\r\n")] = '\0';
 
-            if (strcmp(choice, "1") == 0)
+            if (strcmp(choice, "1") == 0 ||
+                strcmp(choice, "2") == 0 ||
+                strcmp(choice, "3") == 0 ||
+                strcmp(choice, "4") == 0 ||
+                strcmp(choice, "5") == 0)
             {
                 printf("Enter country name: ");
 
@@ -450,9 +454,11 @@ int main(void)
 
                 index = (int)(djb2(country) % SIZE);
                 root = hashTable->table[index];
+            }
 
-                if (root == NULL ||
-                    strcmp(root->destination, country) != 0)
+            if (strcmp(choice, "1") == 0)
+            {
+                if (root == NULL || strcmp(root->destination, country) != 0)
                 {
                     printf("No parcels found for %s.\n", country);
                 }
@@ -468,18 +474,6 @@ int main(void)
                 int enteredWeight;
                 int lighterCount;
                 int heavierCount;
-
-                printf("Enter country name: ");
-
-                if (fgets(country, sizeof(country), stdin) == NULL)
-                {
-                    break;
-                }
-
-                country[strcspn(country, "\r\n")] = '\0';
-
-                index = (int)(djb2(country) % SIZE);
-                root = hashTable->table[index];
 
                 if (root == NULL ||
                     strcmp(root->destination, country) != 0)
@@ -526,18 +520,6 @@ int main(void)
                 int totalWeight = 0;
                 double totalValuation = 0.0;
 
-                printf("Enter country name: ");
-
-                if (fgets(country, sizeof(country), stdin) == NULL)
-                {
-                    break;
-                }
-
-                country[strcspn(country, "\r\n")] = '\0';
-
-                index = (int)(djb2(country) % SIZE);
-                root = hashTable->table[index];
-
                 if (root == NULL || strcmp(root->destination, country) != 0)
                 {
                     printf("No parcels found for %s.\n", country);
@@ -555,18 +537,6 @@ int main(void)
             {
                 ParcelNode* cheapest = NULL;
                 ParcelNode* mostExpensive = NULL;
-
-                printf("Enter country name: ");
-
-                if (fgets(country, sizeof(country), stdin) == NULL)
-                {
-                    break;
-                }
-
-                country[strcspn(country, "\r\n")] = '\0';
-
-                index = (int)(djb2(country) % SIZE);
-                root = hashTable->table[index];
 
                 if (root == NULL || strcmp(root->destination, country) != 0)
                 {
@@ -587,17 +557,6 @@ int main(void)
             {
                 ParcelNode* lightest = NULL;
                 ParcelNode* heaviest = NULL;
-
-                printf("Enter country name: ");
-
-                if (fgets(country, sizeof(country), stdin) == NULL)
-                {
-                    break;
-                }
-                country[strcspn(country, "\r\n")] = '\0';
-
-                index = (int)(djb2(country) % SIZE);
-                root = hashTable->table[index];
 
                 if (root == NULL || strcmp(root->destination, country) != 0)
                 {
